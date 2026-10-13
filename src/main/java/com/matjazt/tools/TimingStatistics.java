@@ -48,7 +48,7 @@ public class TimingStatistics {
 
     /** Unregisters a timing by object reference. Silently ignores if not found. */
     public void unregisterTiming(SingleTiming singleTiming) {
-        boolean removed = timings.entrySet().removeIf(e -> e.getValue() == singleTiming);
+        boolean removed = timings.entrySet().removeIf(e -> e.getValue().equals(singleTiming));
         if (removed) {
             log.trace("unregisterTiming(ref): removed");
         } else {

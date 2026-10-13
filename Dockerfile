@@ -4,8 +4,9 @@ FROM maven:3.9-eclipse-temurin-21 AS builder
 
 WORKDIR /app
 
-# Copy Maven build file
+# Copy Maven build file and JVM config (needed by Error Prone)
 COPY pom.xml .
+COPY .mvn .mvn
 
 # Download dependencies (cached layer)
 RUN mvn dependency:go-offline -q || true

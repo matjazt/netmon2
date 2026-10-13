@@ -22,6 +22,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <java.version>21</java.version>
         <mapstruct.version>1.6.3</mapstruct.version>
+        <errorprone.version>2.50.0</errorprone.version>
     </properties>
 
     <dependencies>
@@ -178,6 +179,16 @@
                     <!--compilerArgs>
                         <arg>-parameters</arg>
                     </compilerArgs-->
+                    <!-- Error Prone: fail the build on equals()/collection lookups between
+                         incompatible types (e.g. Long vs Integer) and == on boxed primitives.
+                         All other Error Prone checks are disabled. Requires the add-exports
+                         flags in .mvn/jvm.config (javac runs inside the Maven JVM). -->
+                    <compilerArgs>
+                        <arg>-XDcompilePolicy=simple</arg>
+                        <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
+                        <arg>--should-stop=ifError=FLOW</arg>
+                        <arg>-Xplugin:ErrorProne -XepDisableAllChecks -Xep:EqualsIncompatibleType:ERROR -Xep:CollectionIncompatibleType:ERROR -Xep:BoxedPrimitiveEquality:ERROR -Xep:ReferenceEquality:ERROR -XepExcludedPaths:.*[/\\]generated-(test-)?sources[/\\].*</arg>
+                    </compilerArgs>
                     <annotationProcessorPaths>
                         <!-- Lombok must come before MapStruct so it generates getters/setters first -->
                         <path>
@@ -189,6 +200,11 @@
                             <groupId>org.mapstruct</groupId>
                             <artifactId>mapstruct-processor</artifactId>
                             <version>${mapstruct.version}</version>
+                        </path>
+                        <path>
+                            <groupId>com.google.errorprone</groupId>
+                            <artifactId>error_prone_core</artifactId>
+                            <version>${errorprone.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
