@@ -47,7 +47,7 @@ public class SvcWatchDogClient implements Closeable {
     private final AtomicLong nextCheck = new AtomicLong(Long.MAX_VALUE);
     private final AtomicBoolean started = new AtomicBoolean(false);
     private final AtomicBoolean stopped = new AtomicBoolean(false);
-    private final String udpPingTaskName = "_udpPing." + System.currentTimeMillis();
+    private final String udpPingTaskName = "_udpPing." + SimpleTools.monotonicMillis();
     private final Map<String, Long> tasks = new ConcurrentHashMap<>();
     private final Set<String> timedOutTasks = Collections.synchronizedSet(new HashSet<>());
 
@@ -115,7 +115,7 @@ public class SvcWatchDogClient implements Closeable {
 
         // see the shutdownEvent initialization comments above
         String watchdogPortStr = SimpleTools.getConfigString("WATCHDOG_PORT", null);
-        if (watchdogPortStr != null && !watchdogPortStr.isBlank()) {
+        if (watchdogPortStr != null && !watchdogPortStr.isEmpty()) {
             try {
                 udpPort = Integer.parseInt(watchdogPortStr);
                 if (udpPort > 0 && udpPingInterval > 0) {
@@ -125,7 +125,7 @@ public class SvcWatchDogClient implements Closeable {
                     log.debug("UDP pinging configured");
                 }
             } catch (Exception e) {
-                log.warn("Failed to configure UDP pinging", e);
+                log.error("Failed to configure UDP pinging", e);
             }
         }
 
@@ -207,7 +207,7 @@ public class SvcWatchDogClient implements Closeable {
                 }
             }
             if (shutdownEventHandle == null) {
-                log.warn("Failed to create/open shutdown event: " + shutdownEvent);
+                log.error("Failed to create/open shutdown event: " + shutdownEvent);
                 Thread.sleep(millisecondsTimeout);
                 return false;
             }
@@ -222,7 +222,7 @@ public class SvcWatchDogClient implements Closeable {
 
             return shutdownRequested;
         } catch (Exception e) {
-            log.warn("Error waiting for shutdown event", e);
+            log.error("Error waiting for shutdown event", e);
             try {
                 Thread.sleep(millisecondsTimeout);
             } catch (InterruptedException ie) {
@@ -283,7 +283,7 @@ public class SvcWatchDogClient implements Closeable {
             return;
         }
 
-        long taskCheckTime = System.currentTimeMillis() + (timeoutSeconds * 1000L);
+        long taskCheckTime = SimpleTools.monotonicMillis() + (timeoutSeconds * 1000L);
         boolean doTrigger;
 
         synchronized (lock) {
@@ -320,11 +320,11 @@ public class SvcWatchDogClient implements Closeable {
         try {
             // Ignore timeouts for the initial half second
             long timeSkewRecoveryTime = 0;
-            long expectedLoopTime = System.currentTimeMillis();
+            long expectedLoopTime = SimpleTools.monotonicMillis();
 
             while (!stopped.get()) {
                 // Check all tasks
-                long now = System.currentTimeMillis();
+                long now = SimpleTools.monotonicMillis();
                 boolean timeoutDetected = false;
                 boolean udpPingNeeded = false;
 
@@ -430,7 +430,7 @@ public class SvcWatchDogClient implements Closeable {
             socket.send(packet);
             log.trace("UDP ping sent");
         } catch (Exception e) {
-            log.warn("Failed to send UDP ping", e);
+            log.error("Failed to send UDP ping", e);
         }
     }
 

@@ -27,7 +27,7 @@ public class EmailSender {
     @Value("${email-delivery.smtp-auth:true}")
     private boolean smtpAuth;
 
-    @Value("${email-delivery.smtp-timeout-ms:10000}")
+    @Value("${email-delivery.smtp-timeout-ms:60000}")
     private int smtpTimeoutMs;
 
     @Bean

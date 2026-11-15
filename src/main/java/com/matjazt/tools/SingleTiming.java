@@ -52,6 +52,20 @@ public class SingleTiming {
         }
     }
 
+    public long elapsedTime(int timerHandle) {
+        synchronized (lock) {
+            var timer = activeTimers.get(timerHandle);
+            if (timer == null) {
+                log.warn(
+                        "elapsedTime: handle={} not found (already stopped, or never started)",
+                        timerHandle);
+                return -1L;
+            }
+
+            return (System.nanoTime() - timer.startNanos) / 1_000_000L;
+        }
+    }
+
     /**
      * Stops the timer for the given handle, records the elapsed time, and returns it in ms. Returns
      * -1 if the handle is unknown or the timer was cancelled by reset().
