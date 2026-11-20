@@ -1,10 +1,10 @@
 package com.matjazt.netmon2.config;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.stereotype.Component;
-
 import lombok.Getter;
 import lombok.Setter;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
 /**
  * Configuration properties for MQTT broker connection.
@@ -50,5 +50,4 @@ public class MqttProperties {
     private int keepAliveInterval = 60;
     private int completionTimeout = 30000;
     private boolean sslVerifyHostname = true;
-
 }

@@ -187,7 +187,10 @@
                         <arg>-XDcompilePolicy=simple</arg>
                         <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
                         <arg>--should-stop=ifError=FLOW</arg>
-                        <arg>-Xplugin:ErrorProne -XepDisableAllChecks -Xep:EqualsIncompatibleType:ERROR -Xep:CollectionIncompatibleType:ERROR -Xep:BoxedPrimitiveEquality:ERROR -Xep:ReferenceEquality:ERROR -XepExcludedPaths:.*[/\\]generated-(test-)?sources[/\\].*</arg>
+                        <arg>-Xplugin:ErrorProne -XepDisableAllChecks
+                            -Xep:EqualsIncompatibleType:ERROR -Xep:CollectionIncompatibleType:ERROR
+                            -Xep:BoxedPrimitiveEquality:ERROR -Xep:ReferenceEquality:ERROR
+                            -XepExcludedPaths:.*[/\\]generated-(test-)?sources[/\\].*</arg>
                     </compilerArgs>
                     <annotationProcessorPaths>
                         <!-- Lombok must come before MapStruct so it generates getters/setters first -->

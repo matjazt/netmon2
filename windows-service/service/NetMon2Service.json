@@ -12,7 +12,7 @@
     "workDir": "..",
     "args": [
       "java.exe",
-	  "-jar",
+      "-jar",
       "bin\\netmon2-0.0.1-SNAPSHOT.jar"
     ],
     "usePath": true,

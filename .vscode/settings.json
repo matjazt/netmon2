@@ -14,9 +14,23 @@
     "spring-boot.ls.problem.application-yaml.YAML_SHOULD_ESCAPE": "HINT",
     "spring-boot.ls.problem.application-yaml.YAML_UNKNOWN_PROPERTY": "HINT",
     "spring-boot.ls.problem.boot2.JAVA_CONSTRUCTOR_PARAMETER_INJECTION": "HINT",
+    "spring-boot.ls.problem.version-validation.UNSUPPORTED_OSS_VERSION": "HINT",
     "java.format.settings.google.extra": "--aosp",
     //"java.format.settings.google.mode": "jar-file",
     "files.watcherExclude": {
         "**/target/**": true
-    }
+    },
+    "formatAll.includeFileExtensions": [
+        ".java",
+        ".json",
+        ".xml"
+    ],
+    "formatAll.excludeFolders": [
+        "out",
+        ".vscode-test",
+        "target",
+        "log"
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "yaml.schemaStore.enable": false
 }
