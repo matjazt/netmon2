@@ -177,12 +177,11 @@ public class BufferedEmailAppender extends AppenderBase<ILoggingEvent> {
             synchronized (this) {
                 if (!schedulerStarted) {
                     scheduler =
-                            Executors.newSingleThreadScheduledExecutor(
-                                    r -> {
-                                        Thread t = new Thread(r, "BufferedEmailAppender-Scheduler");
-                                        t.setDaemon(true);
-                                        return t;
-                                    });
+                            Executors.newSingleThreadScheduledExecutor(r -> {
+                                Thread t = new Thread(r, "BufferedEmailAppender-Scheduler");
+                                t.setDaemon(true);
+                                return t;
+                            });
 
                     // Check every 10 seconds if buffer needs to be flushed due to time
                     scheduler.scheduleAtFixedRate(

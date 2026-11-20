@@ -139,10 +139,9 @@ public class MqttService {
             NetworkEntity network =
                     networkRepository
                             .findByName(networkName)
-                            .orElseThrow(
-                                    () ->
-                                            new NoSuchElementException(
-                                                    "Network not found: " + networkName));
+                            .orElseThrow(() ->
+                                    new NoSuchElementException(
+                                            "Network not found: " + networkName));
             NetworkConfiguration networkConfig =
                     networkConfigurationService.getByNetworkId(network.getId());
 

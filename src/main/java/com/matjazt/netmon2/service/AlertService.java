@@ -37,12 +37,11 @@ public class AlertService {
                 id);
         return alertRepository
                 .findById(id)
-                .map(
-                        entity ->
-                                alertMapper.toDto(
-                                        entity,
-                                        networkService.getAllNetworksAsMap(),
-                                        buildDeviceMap(List.of(entity))));
+                .map(entity ->
+                        alertMapper.toDto(
+                                entity,
+                                networkService.getAllNetworksAsMap(),
+                                buildDeviceMap(List.of(entity))));
     }
 
     private List<AlertDto> convertAndSortByTimeDesc(List<AlertEntity> entities) {

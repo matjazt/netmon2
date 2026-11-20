@@ -219,12 +219,11 @@ public class LogService {
 
     public Optional<LogDto> findLogDtoById(Long id) {
         return findLogById(id)
-                .map(
-                        entity ->
-                                logMapper.toDto(
-                                        entity,
-                                        networkService.getAllNetworksAsMap(),
-                                        buildDeviceMap(List.of(entity))));
+                .map(entity ->
+                        logMapper.toDto(
+                                entity,
+                                networkService.getAllNetworksAsMap(),
+                                buildDeviceMap(List.of(entity))));
     }
 
     // ========== PRIVATE HELPERS ==========

@@ -284,7 +284,7 @@ public class AlerterService {
     // important: this method must be public, so it can be called via the self proxy to enable
     // transactions when called from the same class.
     @ApplicationTransactional
-    @TimedEvent()
+    @TimedEvent
     public void processNetworkAlerts(long networkId) {
 
         SimpleTools.checkTransactionStatus(true);
@@ -293,10 +293,9 @@ public class AlerterService {
         var network =
                 networkRepository
                         .findById(networkId)
-                        .orElseThrow(
-                                () ->
-                                        new IllegalArgumentException(
-                                                "Network with ID " + networkId + " not found"));
+                        .orElseThrow(() ->
+                                new IllegalArgumentException(
+                                        "Network with ID " + networkId + " not found"));
 
         var now = LocalDateTime.now(ZoneOffset.UTC);
         var networkConfig = networkConfigurationService.getByNetworkId(networkId);

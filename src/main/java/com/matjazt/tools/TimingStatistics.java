@@ -13,7 +13,6 @@ public class TimingStatistics {
     private final ConcurrentHashMap<String, SingleTiming> timings = new ConcurrentHashMap<>();
 
     public record SingleTimingWithTimer(SingleTiming singleTiming, int timerHandle) {}
-    ;
 
     /**
      * Registers a new event type if needed and returns its SingleTiming handle.

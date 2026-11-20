@@ -69,10 +69,8 @@ public class NetworkConfigurationService {
         NetworkEntity entity =
                 networkRepository
                         .findById(networkId)
-                        .orElseThrow(
-                                () ->
-                                        new IllegalArgumentException(
-                                                "Network not found: " + networkId));
+                        .orElseThrow(() ->
+                                new IllegalArgumentException("Network not found: " + networkId));
 
         String json = entity.getConfiguration();
         if (json == null || json.isBlank()) {
@@ -107,10 +105,8 @@ public class NetworkConfigurationService {
         NetworkEntity entity =
                 networkRepository
                         .findById(networkId)
-                        .orElseThrow(
-                                () ->
-                                        new IllegalArgumentException(
-                                                "Network not found: " + networkId));
+                        .orElseThrow(() ->
+                                new IllegalArgumentException("Network not found: " + networkId));
         entity.setConfiguration(objectMapper.writeValueAsString(config));
         // not needed due to the @ApplicationTransactional annotation:
         // networkRepository.save(entity);

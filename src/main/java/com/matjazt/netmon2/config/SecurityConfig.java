@@ -43,16 +43,15 @@ public class SecurityConfig {
                 // Apply CORS using the corsConfigurationSource bean below
                 .cors(Customizer.withDefaults())
                 // Require authentication for all requests
-                .authorizeHttpRequests(
-                        auth ->
-                                auth // Keep internal error handling endpoint publicly accessible
-                                        .requestMatchers("/error", "/error/**")
-                                        .permitAll()
-                                        // Protect actuator health endpoint with required roles
-                                        .requestMatchers("/actuator/health", "/actuator/health/**")
-                                        .hasAnyRole("admin", "user")
-                                        .anyRequest()
-                                        .authenticated())
+                .authorizeHttpRequests(auth ->
+                        auth // Keep internal error handling endpoint publicly accessible
+                                .requestMatchers("/error", "/error/**")
+                                .permitAll()
+                                // Protect actuator health endpoint with required roles
+                                .requestMatchers("/actuator/health", "/actuator/health/**")
+                                .hasAnyRole("admin", "user")
+                                .anyRequest()
+                                .authenticated())
                 // Enable HTTP Basic Authentication
                 .httpBasic(Customizer.withDefaults())
                 // Disable CSRF for API (enable if you have a web UI with forms)

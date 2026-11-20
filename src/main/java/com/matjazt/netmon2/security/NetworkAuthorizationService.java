@@ -197,55 +197,49 @@ public class NetworkAuthorizationService {
     private boolean checkNetworkMembership(String username, Long networkId) {
         return accountRepository
                 .findByUsername(username)
-                .map(
-                        account -> {
-                            boolean hasAccess =
-                                    accountNetworkRepository.existsByAccount_IdAndNetwork_Id(
-                                            account.getId(), networkId);
-                            log.debug(
-                                    "Network membership check: user='{}', networkId={}, result={}",
-                                    username,
-                                    networkId,
-                                    hasAccess);
-                            return hasAccess;
-                        })
-                .orElseGet(
-                        () -> {
-                            log.debug(
-                                    "Access denied: authenticated user '{}' not found in"
-                                            + " database",
-                                    username);
-                            return false;
-                        });
+                .map(account -> {
+                    boolean hasAccess =
+                            accountNetworkRepository.existsByAccount_IdAndNetwork_Id(
+                                    account.getId(), networkId);
+                    log.debug(
+                            "Network membership check: user='{}', networkId={}, result={}",
+                            username,
+                            networkId,
+                            hasAccess);
+                    return hasAccess;
+                })
+                .orElseGet(() -> {
+                    log.debug(
+                            "Access denied: authenticated user '{}' not found in" + " database",
+                            username);
+                    return false;
+                });
     }
 
     private boolean checkOwnAccount(String username, Long accountId) {
         return accountRepository
                 .findById(accountId)
-                .map(
-                        account -> {
-                            boolean isOwn = account.getUsername().equals(username);
-                            log.debug(
-                                    "Account ownership check: user='{}', accountId={}, result={}",
-                                    username,
-                                    accountId,
-                                    isOwn);
-                            return isOwn;
-                        })
-                .orElseGet(
-                        () -> {
-                            log.debug("Access denied: account ID {} not found", accountId);
-                            return false;
-                        });
+                .map(account -> {
+                    boolean isOwn = account.getUsername().equals(username);
+                    log.debug(
+                            "Account ownership check: user='{}', accountId={}, result={}",
+                            username,
+                            accountId,
+                            isOwn);
+                    return isOwn;
+                })
+                .orElseGet(() -> {
+                    log.debug("Access denied: account ID {} not found", accountId);
+                    return false;
+                });
     }
 
     private boolean hasAdminOrSystemRole(Authentication authentication) {
         return authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
-                .anyMatch(
-                        role ->
-                                role.equals(SystemSecurityContext.ADMIN_ROLE)
-                                        || role.equals(SystemSecurityContext.SYSTEM_ROLE));
+                .anyMatch(role ->
+                        role.equals(SystemSecurityContext.ADMIN_ROLE)
+                                || role.equals(SystemSecurityContext.SYSTEM_ROLE));
     }
 
     private boolean hasUserRole(Authentication authentication) {

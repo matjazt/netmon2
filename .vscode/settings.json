@@ -32,5 +32,6 @@
         "log"
     ],
     "python-envs.defaultEnvManager": "ms-python.python:system",
-    "yaml.schemaStore.enable": false
+    "yaml.schemaStore.enable": false,
+    "java.format.settings.google.version": "2.0.0"
 }

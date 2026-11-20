@@ -150,11 +150,9 @@ public class AccountService {
         AccountTypeEntity accountType =
                 accountTypeRepository
                         .findById(request.accountTypeId())
-                        .orElseThrow(
-                                () ->
-                                        new NoSuchElementException(
-                                                "Account type not found: "
-                                                        + request.accountTypeId()));
+                        .orElseThrow(() ->
+                                new NoSuchElementException(
+                                        "Account type not found: " + request.accountTypeId()));
         AccountEntity account = accountMapper.toEntity(request);
         account.setAccountType(accountType);
 
@@ -163,10 +161,8 @@ public class AccountService {
                 String existingHash =
                         accountRepository
                                 .findById(id)
-                                .orElseThrow(
-                                        () ->
-                                                new NoSuchElementException(
-                                                        "Account not found: " + id))
+                                .orElseThrow(() ->
+                                        new NoSuchElementException("Account not found: " + id))
                                 .getPasswordHash();
                 account.setPasswordHash(existingHash);
             } else {

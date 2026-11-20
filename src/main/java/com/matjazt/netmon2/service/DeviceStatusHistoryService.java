@@ -244,12 +244,11 @@ public class DeviceStatusHistoryService {
 
     public Optional<DeviceStatusHistoryDto> findDtoById(Long id) {
         return findById(id)
-                .map(
-                        entity ->
-                                deviceStatusHistoryMapper.toDto(
-                                        entity,
-                                        networkService.getAllNetworksAsMap(),
-                                        buildDeviceMap(List.of(entity))));
+                .map(entity ->
+                        deviceStatusHistoryMapper.toDto(
+                                entity,
+                                networkService.getAllNetworksAsMap(),
+                                buildDeviceMap(List.of(entity))));
     }
 
     // ========== PRIVATE HELPERS ==========

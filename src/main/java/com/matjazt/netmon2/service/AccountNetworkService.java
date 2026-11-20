@@ -171,18 +171,14 @@ public class AccountNetworkService {
         AccountEntity account =
                 accountRepository
                         .findById(accountId)
-                        .orElseThrow(
-                                () ->
-                                        new NoSuchElementException(
-                                                "Account not found: " + accountId));
+                        .orElseThrow(() ->
+                                new NoSuchElementException("Account not found: " + accountId));
 
         NetworkEntity network =
                 networkRepository
                         .findById(networkId)
-                        .orElseThrow(
-                                () ->
-                                        new NoSuchElementException(
-                                                "Network not found: " + networkId));
+                        .orElseThrow(() ->
+                                new NoSuchElementException("Network not found: " + networkId));
 
         AccountNetworkEntity relationship = new AccountNetworkEntity(account, network);
         var saved = accountNetworkRepository.save(relationship);
