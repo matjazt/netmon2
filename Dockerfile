@@ -42,4 +42,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
   CMD curl -f http://localhost:8080/netmon2/actuator/health/ || exit 1
 
 # Run the application
-ENTRYPOINT ["java", "-Dfile.encoding=UTF-8", "-jar", "app.jar"]
+# TODO: UseBASE64Intrinsics added due to CVE-2026-114938; remove when using Java higher than 21.0.13.1
+ENTRYPOINT ["java", "-XX:-UseBASE64Intrinsics", "-Dfile.encoding=UTF-8", "-jar", "app.jar"]
