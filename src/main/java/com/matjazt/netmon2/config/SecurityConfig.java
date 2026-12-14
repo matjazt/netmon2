@@ -35,7 +35,7 @@ public class SecurityConfig {
     /**
      * Configure security filter chain.
      *
-     * <p>Spring Security 6.x uses lambda-based configuration.
+     * <p>Spring Security uses lambda-based configuration.
      */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
