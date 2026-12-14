@@ -28,8 +28,7 @@
     "formatAll.excludeFolders": [
         "out",
         ".vscode-test",
-        "target",
-        "log"
+        "target"
     ],
     "python-envs.defaultEnvManager": "ms-python.python:system",
     "yaml.schemaStore.enable": false,
